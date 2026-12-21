@@ -20,7 +20,7 @@ dev_dependencies:
 melos:
   scripts:
     analyze:
-      run: dart run melos exec -- flutter analyze --no-pub --no-fatal-infos
+      run: dart run melos exec -- flutter analyze --no-pub
       description: Run static analysis across all workspace packages.
     test:
       run: dart run melos exec --dir-exists=test -- flutter test --no-pub

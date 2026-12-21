@@ -52,6 +52,7 @@ class InMemorySessionManager implements SessionController {
   }
 
   @disposeMethod
+  @override
   Future<void> dispose() async {
     await _sessionController.close();
     await _forcedLogoutController.close();

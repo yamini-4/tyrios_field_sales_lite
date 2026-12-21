@@ -334,7 +334,7 @@ class MockBackendAdapter implements HttpClientAdapter {
     final safePage = page < 1 ? 1 : page;
     final query = (queryParams['q'] ?? '').trim().toLowerCase();
 
-    var matching = _leadsById.values.where((lead) {
+    final matching = _leadsById.values.where((lead) {
       if (!claims.role.isManager && lead['assignedTo'] != claims.email) {
         return false;
       }
