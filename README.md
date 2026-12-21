@@ -164,3 +164,16 @@ In this domain, **Sales Managers** are online at headquarters closing deals as *
 - **Brainstorming & Requirements Analysis (`grill-me` skill + Neon)**: Used Antigravity with the `grill-me` skill and **Neon** to systematically brainstorm and stress-test every design branch upfront (e.g., how the 10% random `500` rate interacts with 60-second `/auth/refresh` calls, avoiding self-inflicted `409`s via `baseVersion`-preserving queue coalescing, and choosing Server-Wins so offline rep edits cannot clobber manager `Won`/`Lost` transitions).
 - **Assisted Coding (Helium — Medium)**: Used Antigravity with **Helium (Medium)** for assisted coding—scaffolding the Melos + Dart pub workspace, `Freezed` / `Injectable` micro-package wiring, seeded Karnataka retail lead fixtures, offline sync queue, and unit / `bloc_test` / widget test suites.
 - **End-to-End Testing (Antigravity)**: Used Antigravity to build, install, and test the `dev` flavour end-to-end on a live Android emulator (Rep & Manager logins, offline lead creation & auto-sync on reconnect, RBAC UI/data-layer checks, and cold-restart session survival), catching and fixing both an unawaited async `getIt.init()` startup issue and cold-restart refresh token persistence in the in-memory mock backend.
+
+---
+
+## 6. Demo Recording & Runtime Logs
+
+- **Screen Recording (2m 22s)**: [`demo/tyrios_field_sales_demo.mp4`](demo/tyrios_field_sales_demo.mp4)
+- **Captured Runtime Logs**: [`demo/token_refresh_and_sync_logs.txt`](demo/token_refresh_and_sync_logs.txt)
+
+Timeline demonstrated in the recording:
+1. **Sales Rep Login (`rep1@tyrios.test`)** — loads Rep 1's 22 leads (`20` on Page 1).
+2. **Offline Edit & Automatic Sync on Reconnect** — toggles Offline mode ON, edits `Ramesh Gowda` (`New -> Contacted`, showing `Pending sync` + `1 queued`), reconnects, automatically recovers from a simulated `500` via 500ms exponential backoff retry, and syncs `v1 -> v2`.
+3. **Search & 60-Second Token Refresh** — searches `Ramesh`, clears search, and pulls to refresh after the 60s JWT expires, triggering `401 Expired JWT -> single-flight POST /auth/refresh -> 200 Rotated tokens -> retried GET /leads 200`.
+4. **Logout & Sales Manager Login (`manager@tyrios.test`)** — wipes tokens & Hive caches on logout, signs in as Manager (`20/35` team leads with rep assignees), and marks `Ramesh Gowda` as **`Won`** (`v2 -> v3`).

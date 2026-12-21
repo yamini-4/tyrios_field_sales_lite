@@ -1,0 +1,32 @@
+12-21 18:04:16.705 10271 10294 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-21 18:04:16.816 10271 10301 I flutter : The Dart VM service is listening on http://127.0.0.1:33327/oQHLP1e1EpA=/
+12-21 18:04:17.332 10271 10271 I flutter : [18:04:17.318] [BOOT] Starting TYRIOS Sales Dev [flavor=dev, baseUrl=https://api.dev.tyrios.test]
+12-21 18:04:25.939 10271 10271 I flutter : [18:04:25.939] [MOCK-API] POST /auth/token -> 200 Issued JWT for rep1@tyrios.test (role=rep, ttl=60s)
+12-21 18:04:26.259 10271 10271 I flutter : [18:04:26.259] [AUTH] Login succeeded for rep1@tyrios.test (JWT role=rep)
+12-21 18:04:27.266 10271 10271 I flutter : [18:04:27.266] [MOCK-API] GET /leads?page=1&q= (rep:rep1@tyrios.test) -> 200 (20/22 leads)
+12-21 18:04:40.159 10271 10271 I flutter : [18:04:40.159] [NETWORK] Simulate Offline toggled -> OFFLINE
+12-21 18:04:57.533 10271 10271 I flutter : [18:04:57.533] [NETWORK] Simulate Offline toggled -> ONLINE
+12-21 18:04:57.534 10271 10271 I flutter : [18:04:57.534] [SYNC] Network online detected -> flushing persistent offline sync queue.
+12-21 18:04:57.537 10271 10271 I flutter : [18:04:57.537] [SYNC] Starting sync pass for 1 queued operation(s)...
+12-21 18:04:57.902 10271 10271 I flutter : [18:04:57.902] [WARN:MOCK-API] 500 CHAOS -> Simulated HTTP 500 on PATCH /leads/00000000-0000-4000-8000-000000000001
+12-21 18:04:57.915 10271 10271 I flutter : [18:04:57.915] [SYNC] Exponential backoff retry #1 for lead 00000000-0000-4000-8000-000000000001 after 500ms
+12-21 18:04:58.702 10271 10271 I flutter : [18:04:58.702] [MOCK-API] PATCH /leads/00000000-0000-4000-8000-000000000001 -> 200 Updated (Ramesh Gowda) v1 -> v2
+12-21 18:04:58.715 10271 10271 I flutter : [18:04:58.715] [SYNC] Synced UPDATE for lead 00000000-0000-4000-8000-000000000001 -> server v2
+12-21 18:04:59.071 10271 10271 I flutter : [18:04:59.070] [MOCK-API] GET /leads?page=1&q= (rep:rep1@tyrios.test) -> 200 (20/22 leads)
+12-21 18:05:06.231 10271 10271 I flutter : [18:05:06.230] [MOCK-API] GET /leads?page=1&q=ramesh (rep:rep1@tyrios.test) -> 200 (1/1 leads)
+12-21 18:05:10.419 10271 10271 I flutter : [18:05:10.419] [MOCK-API] GET /leads?page=1&q= (rep:rep1@tyrios.test) -> 200 (20/22 leads)
+12-21 18:05:30.817 10271 10271 I flutter : [18:05:30.816] [WARN:MOCK-API] 401 Expired JWT on GET /leads (expired at 2026-12-21T12:35:25.000Z)
+12-21 18:05:31.490 10271 10271 I flutter : [18:05:31.490] [REFRESH] 401 intercepted -> executing single-flight POST /auth/refresh
+12-21 18:05:31.656 10271 10271 I flutter : [18:05:31.655] [MOCK-API] POST /auth/refresh -> 200 Rotated tokens for rep1@tyrios.test (ttl=60s)
+12-21 18:05:31.817 10271 10271 I flutter : [18:05:31.817] [REFRESH] Token refresh succeeded (new exp: 2026-12-21T12:36:31.000Z)
+12-21 18:05:31.990 10271 10271 I flutter : [18:05:31.990] [MOCK-API] GET /leads?page=1&q= (rep:rep1@tyrios.test) -> 200 (20/22 leads)
+12-21 18:05:35.586 10271 10271 I flutter : [18:05:35.586] [STORAGE] Cleared cache: HiveLeadsAndSyncQueue
+12-21 18:05:35.586 10271 10271 I flutter : [18:05:35.586] [AUTH] User logged out; cleared tokens and cached data.
+12-21 18:05:40.742 10271 10271 I flutter : [18:05:40.741] [MOCK-API] POST /auth/token -> 200 Issued JWT for manager@tyrios.test (role=manager, ttl=60s)
+12-21 18:05:40.905 10271 10271 I flutter : [18:05:40.905] [AUTH] Login succeeded for manager@tyrios.test (JWT role=manager)
+12-21 18:05:41.506 10271 10271 I flutter : [18:05:41.506] [MOCK-API] GET /leads?page=1&q= (manager:manager@tyrios.test) -> 200 (20/35 leads)
+12-21 18:06:02.863 10271 10271 I flutter : [18:06:02.863] [SYNC] Starting sync pass for 1 queued operation(s)...
+12-21 18:06:03.482 10271 10271 I flutter : [18:06:03.482] [MOCK-API] PATCH /leads/00000000-0000-4000-8000-000000000001 -> 200 Updated (Ramesh Gowda) v2 -> v3
+12-21 18:06:03.499 10271 10271 I flutter : [18:06:03.499] [SYNC] Synced UPDATE for lead 00000000-0000-4000-8000-000000000001 -> server v3
+12-21 18:06:03.661 10271 10271 I flutter : [18:06:03.660] [MOCK-API] GET /leads?page=1&q= (manager:manager@tyrios.test) -> 200 (20/35 leads)
+12-21 18:06:03.902 10271 10271 I flutter : [18:06:03.902] [MOCK-API] GET /leads?page=1&q= (manager:manager@tyrios.test) -> 200 (20/35 leads)
