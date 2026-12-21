@@ -19,9 +19,9 @@ final GetIt getIt = GetIt.instance;
     ExternalModule(FeatureLeadsPackageModule),
   ],
 )
-void configureDependencies(EnvConfig envConfig) {
+Future<void> configureDependencies(EnvConfig envConfig) async {
   if (!getIt.isRegistered<EnvConfig>()) {
     getIt.registerSingleton<EnvConfig>(envConfig);
   }
-  getIt.init();
+  await getIt.init();
 }

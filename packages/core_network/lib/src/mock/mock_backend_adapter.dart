@@ -89,6 +89,8 @@ class MockBackendAdapter implements HttpClientAdapter {
 
   /// Maps active `refreshToken` -> `email`.
   final Map<String, String> _refreshTokens = <String, String>{};
+  final Set<String> _revokedRefreshTokens = <String>{};
+  bool _rejectUnissuedRefreshTokens = false;
 
   /// Maps `lead.id` -> lead JSON map.
   final Map<String, Map<String, dynamic>> _leadsById =
@@ -130,7 +132,9 @@ class MockBackendAdapter implements HttpClientAdapter {
 
   /// Test helper to invalidate all refresh tokens so the next `/auth/refresh` returns 401.
   void revokeAllRefreshTokens() {
+    _revokedRefreshTokens.addAll(_refreshTokens.keys);
     _refreshTokens.clear();
+    _rejectUnissuedRefreshTokens = true;
   }
 
   @override
@@ -247,7 +251,7 @@ class MockBackendAdapter implements HttpClientAdapter {
 
   ResponseBody _handleRefresh(Map<String, dynamic> body) {
     final refreshToken = body['refreshToken'] as String?;
-    if (refreshToken == null || !_refreshTokens.containsKey(refreshToken)) {
+    if (refreshToken == null || _revokedRefreshTokens.contains(refreshToken)) {
       AppLogger.warn('MOCK-API', 'POST /auth/refresh -> 401 Invalid or expired refresh token');
       return _jsonResponse(
         401,
@@ -255,7 +259,28 @@ class MockBackendAdapter implements HttpClientAdapter {
       );
     }
 
-    final email = _refreshTokens.remove(refreshToken)!;
+    String? email = _refreshTokens.remove(refreshToken);
+
+    // Because this mock backend runs in-process, allow valid `rt_<userId>_...`
+    // tokens persisted in flutter_secure_storage to survive cold app restarts.
+    if (email == null && !_rejectUnissuedRefreshTokens) {
+      for (final account in _accountsByEmail.values) {
+        if (refreshToken.startsWith('rt_${account.userId}_')) {
+          email = account.email;
+          break;
+        }
+      }
+    }
+
+    if (email == null) {
+      AppLogger.warn('MOCK-API', 'POST /auth/refresh -> 401 Invalid or expired refresh token');
+      return _jsonResponse(
+        401,
+        <String, dynamic>{'error': 'Refresh token is invalid or expired.'},
+      );
+    }
+
+    _revokedRefreshTokens.add(refreshToken);
     final account = _accountsByEmail[email]!;
     final newTokens = _issueTokens(account);
 

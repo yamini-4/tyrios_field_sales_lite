@@ -18,7 +18,7 @@ Future<void> bootstrap(EnvConfig envConfig) async {
   );
 
   await HiveInitializer.init();
-  configureDependencies(envConfig);
+  await configureDependencies(envConfig);
 
   // Eagerly resolve local storage & sync queue singletons so:
   // 1) Hive boxes are registered with CacheClearerRegistry prior to any logout
