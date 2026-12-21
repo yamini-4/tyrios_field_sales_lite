@@ -160,7 +160,7 @@ In this domain, **Sales Managers** are online at headquarters closing deals as *
   4. Configure matching iOS Xcode schemes (`.xcconfig`) on macOS.
 
 ### How AI Tools Were Used
-AI coding assistance was used as a pair-programming accelerator during development:
-- **Requirements & Edge-Case Grilling**: Walked through requirement interactions upfront (e.g., how the 10% random `500` rate interacts with 60-second `/auth/refresh` calls, avoiding self-inflicted `409`s via `baseVersion`-preserving queue coalescing, and choosing Server-Wins so offline rep edits cannot clobber manager `Won`/`Lost` transitions).
-- **Scaffolding & Boilerplate**: Accelerated Melos + Dart pub workspace setup, `Freezed` / `Injectable` micro-package wiring, seeded Karnataka retail lead fixtures, and initial test harnesses.
-- **Verification**: All architectural boundaries, concurrency locks (`Completer` single-flight refresh and sync pass guards), and RBAC rules were verified against unit, `bloc_test`, and widget test suites.
+**Antigravity** was used as an AI pair-programming and verification assistant across the workflow:
+- **Brainstorming & Requirements Analysis (`grill-me` skill + Neon)**: Used Antigravity with the `grill-me` skill and **Neon** to systematically brainstorm and stress-test every design branch upfront (e.g., how the 10% random `500` rate interacts with 60-second `/auth/refresh` calls, avoiding self-inflicted `409`s via `baseVersion`-preserving queue coalescing, and choosing Server-Wins so offline rep edits cannot clobber manager `Won`/`Lost` transitions).
+- **Assisted Coding (Helium — Medium)**: Used Antigravity with **Helium (Medium)** for assisted coding—scaffolding the Melos + Dart pub workspace, `Freezed` / `Injectable` micro-package wiring, seeded Karnataka retail lead fixtures, offline sync queue, and unit / `bloc_test` / widget test suites.
+- **End-to-End Testing (Antigravity)**: Used Antigravity to build, install, and test the `dev` flavour end-to-end on a live Android emulator (Rep & Manager logins, offline lead creation & auto-sync on reconnect, RBAC UI/data-layer checks, and cold-restart session survival), catching and fixing both an unawaited async `getIt.init()` startup issue and cold-restart refresh token persistence in the in-memory mock backend.
