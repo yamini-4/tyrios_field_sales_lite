@@ -1,1 +1,26 @@
 library;
+
+export 'src/data/datasources/leads_local_data_source.dart';
+export 'src/data/datasources/leads_remote_data_source.dart';
+export 'src/data/models/lead_mapper.dart';
+export 'src/data/repositories/leads_repository_impl.dart';
+export 'src/data/services/sync_queue_service_impl.dart';
+export 'src/di/feature_leads_module.dart';
+export 'src/di/feature_leads_module.module.dart';
+export 'src/domain/entities/lead.dart';
+export 'src/domain/entities/lead_status.dart';
+export 'src/domain/entities/paginated_leads.dart';
+export 'src/domain/entities/sync_event.dart';
+export 'src/domain/entities/sync_operation.dart';
+export 'src/domain/repositories/leads_repository.dart';
+export 'src/domain/services/sync_queue_service.dart';
+export 'src/domain/validators/lead_validators.dart';
+export 'src/presentation/cubit/lead_form_cubit.dart';
+export 'src/presentation/cubit/lead_form_state.dart';
+export 'src/presentation/cubit/lead_list_cubit.dart';
+export 'src/presentation/cubit/lead_list_state.dart';
+export 'src/presentation/cubit/sync_cubit.dart';
+export 'src/presentation/cubit/sync_state.dart';
+export 'src/presentation/pages/lead_form_page.dart';
+export 'src/presentation/pages/lead_list_page.dart';
+export 'src/presentation/widgets/lead_status_badge.dart';
