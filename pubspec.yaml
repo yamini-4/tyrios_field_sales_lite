@@ -20,10 +20,10 @@ dev_dependencies:
 melos:
   scripts:
     analyze:
-      run: melos exec -- flutter analyze --no-fatal-infos
+      run: dart run melos exec -- flutter analyze --no-pub --no-fatal-infos
       description: Run static analysis across all workspace packages.
     test:
-      run: melos exec --dir-exists=test -- flutter test
+      run: dart run melos exec --dir-exists=test -- flutter test --no-pub
       description: Run unit, cubit, and widget tests across all packages.
     codegen:
       run: dart run build_runner build --workspace --force-jit
