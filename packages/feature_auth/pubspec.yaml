@@ -1,0 +1,31 @@
+name: feature_auth
+description: Authentication feature package (Clean Architecture — domain, data, presentation with Cubits).
+version: 0.1.0
+publish_to: 'none'
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  core_common: any
+  core_network: any
+  core_storage: any
+  dio: ^5.8.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.0
+  freezed_annotation: ^3.0.0
+  injectable: ^2.5.0
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  build_runner: ^2.4.15
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  freezed: ^3.0.0
+  injectable_generator: ^2.7.0
+  json_serializable: ^6.9.0
+  mocktail: ^1.0.4

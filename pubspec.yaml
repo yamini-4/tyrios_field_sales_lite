@@ -1,0 +1,30 @@
+name: tyrios_field_sales_workspace
+description: TYRIOS Field Sales Lite — Offline-capable CRM monorepo.
+publish_to: 'none'
+
+environment:
+  sdk: ^3.8.0
+
+workspace:
+  - apps/field_sales_app
+  - packages/core_common
+  - packages/core_storage
+  - packages/core_network
+  - packages/feature_auth
+  - packages/feature_leads
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    analyze:
+      run: melos exec -- flutter analyze --no-fatal-infos
+      description: Run static analysis across all workspace packages.
+    test:
+      run: melos exec --dir-exists=test -- flutter test
+      description: Run unit, cubit, and widget tests across all packages.
+    codegen:
+      run: melos exec --depends-on=build_runner -- dart run build_runner build --delete-conflicting-outputs
+      description: Generate Freezed, JSON, and Injectable code across packages.
